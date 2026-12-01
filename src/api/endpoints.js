@@ -1,4 +1,4 @@
-import { apiClient } from './client';
+import { API_BASE_URL, apiClient } from './client';
 
 export const publicApi = {
   getStats: () => apiClient.get('/public/stats').then((r) => r.data),
@@ -40,7 +40,7 @@ export const cardsApi = {
       .then((r) => r.data);
   },
   remove: (id) => apiClient.delete(`/cards/${id}`).then((r) => r.data),
-  getImageUrl: (id, side = 'front') => `/api/cards/${id}/image/${side}`,
+  getImageUrl: (id, side = 'front') => `${API_BASE_URL}/cards/${id}/image/${side}`,
 };
 
 export const contactsApi = {
