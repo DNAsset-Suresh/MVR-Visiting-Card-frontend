@@ -52,7 +52,7 @@ export function ReviewCardPage() {
     try {
       const res = await cardsApi.reprocess(id, false);
       setCard(res.data.card);
-      toast.success('Gemini extraction refreshed');
+      toast.success('Card extraction refreshed');
     } catch (err) {
       toast.error(err.message || 'Reprocessing failed');
       await loadCard();
@@ -156,7 +156,6 @@ export function ReviewCardPage() {
           </div>
           <p className="page-subtitle">
             Verify extracted fields against the original card image before saving to your directory
-            {card.modelUsed ? ` • Model: ${card.modelUsed}` : ''}
           </p>
         </div>
 
@@ -171,7 +170,7 @@ export function ReviewCardPage() {
           <div>
             <strong>Extraction failed:</strong> {card.errorMessage || 'Unknown error'}. Your
             original card image is safely preserved—you can click{' '}
-            <strong>Reprocess with Gemini</strong> or enter contact details manually below.
+            <strong>Reprocess Card</strong> or enter contact details manually below.
           </div>
         </div>
       )}
@@ -179,8 +178,8 @@ export function ReviewCardPage() {
       {['Pending', 'Processing'].includes(card.processingStatus) && (
         <div className="alert alert-info" style={{ marginBottom: 20 }}>
           <span>
-            Gemini is currently analyzing this visiting card image. This page will update
-            automatically when extraction completes.
+            Analyzing this visiting card image. This page will update automatically once
+            extraction completes.
           </span>
         </div>
       )}

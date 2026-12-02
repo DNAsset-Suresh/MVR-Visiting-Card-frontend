@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, CreditCard, Lock, Mail } from 'lucide-react';
+import { CreditCard, Lock, Mail } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
+import { PasswordInput } from '../components/common/PasswordInput';
 
 export function LoginPage() {
   const { login } = useAuth();
@@ -32,12 +33,6 @@ export function LoginPage() {
   return (
     <div className="login-page">
       <div className="login-card">
-        <div style={{ marginBottom: 16 }}>
-          <Link to="/" style={{ fontSize: '0.85rem', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-            <ArrowLeft size={14} /> Back to Home
-          </Link>
-        </div>
-
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
           <span className="sidebar-brand-icon" style={{ width: 42, height: 42 }}>
             <CreditCard size={22} />
@@ -45,7 +40,7 @@ export function LoginPage() {
           <div>
             <h1 style={{ margin: 0, fontSize: '1.25rem' }}>CardVault AI</h1>
             <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-              Administrator Sign In — Smart Visiting Card Manager
+              Sign in to Smart Visiting Card Manager
             </p>
           </div>
         </div>
@@ -67,20 +62,31 @@ export function LoginPage() {
               className="input"
               required
               autoComplete="email"
-              placeholder="admin@visitingcards.local"
+              placeholder="Enter your email address"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
           </div>
 
           <div className="form-group">
-            <label className="form-label" htmlFor="login-password">
-              <Lock size={14} /> Password
-            </label>
-            <input
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: 8,
+              }}
+            >
+              <label className="form-label" htmlFor="login-password">
+                <Lock size={14} /> Password
+              </label>
+              <Link to="/forgot-password" style={{ fontSize: '0.8rem', fontWeight: 600 }}>
+                Forgot password?
+              </Link>
+            </div>
+            <PasswordInput
               id="login-password"
-              type="password"
-              className="input"
               required
               autoComplete="current-password"
               placeholder="Enter your password"

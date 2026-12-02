@@ -7,16 +7,7 @@ export function Pagination({ pagination, onPageChange }) {
   const end = Math.min(total, page * limit);
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        flexWrap: 'wrap',
-        gap: 12,
-        marginTop: 16,
-      }}
-    >
+    <div className="pagination-bar">
       <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
         Showing {start}–{end} of {total}
       </span>

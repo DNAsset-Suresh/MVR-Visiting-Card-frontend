@@ -92,7 +92,7 @@ function CardGalleryTile({ card, onRetry, onDelete, onExportVcf, retryingId }) {
         )}
       </div>
 
-      <div style={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
+      <div style={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 10, flex: 1, minWidth: 0 }}>
         <div>
           <div style={{ fontWeight: 700, fontSize: '1.05rem', color: 'var(--text-primary)' }}>
             {fullName}
@@ -106,10 +106,13 @@ function CardGalleryTile({ card, onRetry, onDelete, onExportVcf, retryingId }) {
                 alignItems: 'center',
                 gap: 6,
                 marginTop: 2,
+                minWidth: 0,
               }}
             >
               <Building2 size={14} style={{ flexShrink: 0 }} />
-              <span>{[designation, companyName].filter(Boolean).join(' • ')}</span>
+              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                {[designation, companyName].filter(Boolean).join(' • ')}
+              </span>
             </div>
           )}
         </div>
@@ -121,25 +124,28 @@ function CardGalleryTile({ card, onRetry, onDelete, onExportVcf, retryingId }) {
             fontSize: '0.83rem',
             color: 'var(--text-secondary)',
             flex: 1,
+            minWidth: 0,
           }}
         >
           {phone && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
-              <Phone size={13} color="var(--primary)" />
-              <span>{phone}</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 7, minWidth: 0 }}>
+              <Phone size={13} color="var(--primary)" style={{ flexShrink: 0 }} />
+              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                {phone}
+              </span>
             </div>
           )}
           {email && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
-              <Mail size={13} color="var(--primary)" />
+            <div style={{ display: 'flex', alignItems: 'center', gap: 7, minWidth: 0 }}>
+              <Mail size={13} color="var(--primary)" style={{ flexShrink: 0 }} />
               <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {email}
               </span>
             </div>
           )}
           {city && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
-              <MapPin size={13} color="var(--primary)" />
+            <div style={{ display: 'flex', alignItems: 'center', gap: 7, minWidth: 0 }}>
+              <MapPin size={13} color="var(--primary)" style={{ flexShrink: 0 }} />
               <span>{city}</span>
             </div>
           )}
@@ -252,7 +258,7 @@ export function CardViewPage() {
     setRetryingId(cardId);
     try {
       await cardsApi.reprocess(cardId, true);
-      toast.info('Card queued for Gemini reprocessing');
+      toast.info('Card queued for reprocessing');
       await loadCards();
     } catch (err) {
       toast.error(err.message || 'Retry failed');
@@ -294,9 +300,7 @@ export function CardViewPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Card View</h1>
-          <p className="page-subtitle">
-            Visual gallery of digitized visiting cards with front/back flip and quick actions
-          </p>
+
         </div>
 
         <Link to="/upload" className="btn btn-primary">
@@ -305,19 +309,10 @@ export function CardViewPage() {
       </div>
 
       <div className="card" style={{ marginBottom: 20 }}>
-        <form
-          onSubmit={handleSearchSubmit}
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: 10,
-            alignItems: 'center',
-          }}
-        >
+        <form onSubmit={handleSearchSubmit} className="cardview-filter-bar">
           <input
             type="search"
-            className="input"
-            style={{ flex: '1 1 260px' }}
+            className="input cardview-filter-input"
             placeholder="Search by name, company, phone, email, city, or filename..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -325,8 +320,7 @@ export function CardViewPage() {
           />
 
           <select
-            className="select"
-            style={{ width: 200 }}
+            className="select cardview-filter-select"
             value={statusFilter}
             onChange={(e) => {
               setStatusFilter(e.target.value);
@@ -344,13 +338,15 @@ export function CardViewPage() {
             <option value="Failed">Failed</option>
           </select>
 
-          <button type="submit" className="btn btn-primary">
-            <Search size={16} /> Search
-          </button>
+          <div className="cardview-filter-actions">
+            <button type="submit" className="btn btn-primary">
+              <Search size={16} /> Search
+            </button>
 
-          <button type="button" className="btn btn-secondary" onClick={loadCards}>
-            <RefreshCw size={16} /> Refresh
-          </button>
+            <button type="button" className="btn btn-secondary" onClick={loadCards}>
+              <RefreshCw size={16} /> Refresh
+            </button>
+          </div>
         </form>
       </div>
 

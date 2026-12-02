@@ -4,6 +4,7 @@ import { authApi, settingsApi } from '../api/endpoints';
 import { useToast } from '../context/ToastContext';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
 import { StatusBadge } from '../components/common/StatusBadge';
+import { PasswordInput } from '../components/common/PasswordInput';
 
 export function SettingsPage() {
   const { toast } = useToast();
@@ -63,9 +64,7 @@ export function SettingsPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Settings</h1>
-          <p className="page-subtitle">
-            Gemini API status, storage configuration, queue limits, and account security
-          </p>
+
         </div>
       </div>
 
@@ -73,7 +72,7 @@ export function SettingsPage() {
         <div className="card">
           <div className="card-header">
             <h2 className="card-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <Sparkles size={18} color="var(--primary)" /> Gemini AI Configuration
+              <Sparkles size={18} color="var(--primary)" /> AI Extraction Settings
             </h2>
             <StatusBadge
               status={settings?.gemini?.apiKeyConfigured ? 'Completed' : 'Failed'}
@@ -84,27 +83,27 @@ export function SettingsPage() {
             API Key Status:{' '}
             <strong>
               {settings?.gemini?.apiKeyConfigured
-                ? 'Configured securely on backend (.env)'
-                : 'Not configured — add GEMINI_API_KEY in server .env'}
+                ? 'Configured'
+                : 'Not configured'}
             </strong>
           </p>
 
           <form onSubmit={handleSaveModel} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <div className="form-group">
               <label className="form-label" htmlFor="gemini-model-input">
-                Active Gemini Model
+                Active Model
               </label>
               <input
                 id="gemini-model-input"
                 className="input"
                 value={geminiModel}
                 onChange={(e) => setGeminiModel(e.target.value)}
-                placeholder="e.g. gemini-3.8-flash"
+                placeholder="Enter model name"
                 required
               />
             </div>
             <div>
-              <button type="submit" className="btn btn-primary btn-sm" disabled={savingModel}>
+              <button type="submit" className="btn btn-primary btn-sm settings-submit-btn" disabled={savingModel}>
                 {savingModel ? 'Saving...' : 'Update Active Model'}
               </button>
             </div>
@@ -115,13 +114,25 @@ export function SettingsPage() {
           <h3 style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.95rem', marginTop: 0 }}>
             <Server size={16} /> Storage & Queue Policy
           </h3>
-          <div style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', display: 'grid', gap: 6 }}>
-            <div>Storage Provider: <strong>{settings?.storage?.provider}</strong></div>
-            <div>Max File Size: <strong>{settings?.storage?.maxFileSizeMb} MB</strong></div>
-            <div>Image Retention: <strong>{settings?.storage?.imageRetentionDays} days</strong></div>
-            <div>Queue Backend: <strong>{settings?.queue?.backend}</strong></div>
-            <div>
-              Worker Concurrency / RPM Limit:{' '}
+          <div className="settings-policy-list">
+            <div className="settings-policy-row">
+              <span>Storage Provider</span>
+              <strong>{settings?.storage?.provider}</strong>
+            </div>
+            <div className="settings-policy-row">
+              <span>Max File Size</span>
+              <strong>{settings?.storage?.maxFileSizeMb} MB</strong>
+            </div>
+            <div className="settings-policy-row">
+              <span>Image Retention</span>
+              <strong>{settings?.storage?.imageRetentionDays} days</strong>
+            </div>
+            <div className="settings-policy-row">
+              <span>Queue Backend</span>
+              <strong>{settings?.queue?.backend}</strong>
+            </div>
+            <div className="settings-policy-row">
+              <span>Worker Concurrency / RPM Limit</span>
               <strong>
                 {settings?.queue?.concurrency} workers / {settings?.queue?.geminiRpmLimit} RPM
               </strong>
@@ -141,11 +152,10 @@ export function SettingsPage() {
               <label className="form-label" htmlFor="current-password">
                 Current Password
               </label>
-              <input
+              <PasswordInput
                 id="current-password"
-                type="password"
-                className="input"
                 required
+                autoComplete="current-password"
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
               />
@@ -155,19 +165,18 @@ export function SettingsPage() {
               <label className="form-label" htmlFor="new-password">
                 New Password (min 8 characters)
               </label>
-              <input
+              <PasswordInput
                 id="new-password"
-                type="password"
-                className="input"
                 minLength={8}
                 required
+                autoComplete="new-password"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
               />
             </div>
 
             <div>
-              <button type="submit" className="btn btn-primary" disabled={savingPassword}>
+              <button type="submit" className="btn btn-primary settings-submit-btn" disabled={savingPassword}>
                 {savingPassword ? 'Updating...' : 'Update Password'}
               </button>
             </div>

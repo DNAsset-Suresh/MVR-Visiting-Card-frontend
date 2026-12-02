@@ -21,7 +21,7 @@ export function DuplicateModal({
         </div>
         <p style={{ color: 'var(--text-secondary)', marginTop: 0 }}>
           Matching contact details already exist in your directory. Choose whether to save this as a
-          new contact or update an existing record. Contacts are never merged automatically.
+          new contact or update an existing record.
         </p>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 20 }}>

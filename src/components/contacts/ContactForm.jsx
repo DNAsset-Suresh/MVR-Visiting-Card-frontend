@@ -165,8 +165,8 @@ export function ContactForm({
         <div className="alert alert-warning" style={{ marginBottom: 18 }}>
           <AlertCircle size={18} style={{ flexShrink: 0, marginTop: 2 }} />
           <div>
-            <strong>Review recommended:</strong> Gemini flagged the following field(s) as uncertain:{' '}
-            {uncertainFields.join(', ')}. Highlighted fields below should be verified before approval.
+            <strong>Review recommended:</strong> Please verify the highlighted field(s):{' '}
+            {uncertainFields.join(', ')} before saving.
           </div>
         </div>
       )}
@@ -221,7 +221,7 @@ export function ContactForm({
         </div>
       </div>
 
-      <h3 style={{ marginBottom: 12, fontSize: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <h3 className="section-heading-row" style={{ marginTop: 0 }}>
         <span>
           Phone Numbers{' '}
           {isUncertain('phoneNumbers') && (
@@ -240,7 +240,7 @@ export function ContactForm({
       </h3>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 20 }}>
         {phoneArray.fields.map((field, index) => (
-          <div key={field.id} style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+          <div key={field.id} className="phone-entry-row">
             <input
               className={`input ${isUncertain('phone') ? 'input-uncertain' : ''}`}
               placeholder="+91 98765 43210"
@@ -249,7 +249,6 @@ export function ContactForm({
             />
             <select
               className="select"
-              style={{ maxWidth: 150 }}
               aria-label={`Phone type ${index + 1}`}
               {...register(`phoneNumbers.${index}.type`)}
             >
@@ -271,7 +270,7 @@ export function ContactForm({
         ))}
       </div>
 
-      <h3 style={{ marginBottom: 12, fontSize: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <h3 className="section-heading-row" style={{ marginTop: 0 }}>
         <span>
           Email Addresses & Website{' '}
           {isUncertain('emails') && (
@@ -290,7 +289,7 @@ export function ContactForm({
       </h3>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 14 }}>
         {emailArray.fields.map((field, index) => (
-          <div key={field.id} style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+          <div key={field.id} className="email-entry-row">
             <input
               type="email"
               className={`input ${isUncertain('email') ? 'input-uncertain' : ''}`}
@@ -380,7 +379,7 @@ export function ContactForm({
         </div>
       </div>
 
-      <h3 style={{ marginBottom: 12, fontSize: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <h3 className="section-heading-row" style={{ marginTop: 0 }}>
         <span>Social Media & Additional Details</span>
         <button
           type="button"
@@ -443,7 +442,7 @@ export function ContactForm({
           borderTop: '1px solid var(--border)',
         }}
       >
-        <div style={{ display: 'flex', gap: 8 }}>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           {onCancel && (
             <button type="button" className="btn btn-ghost" onClick={onCancel} disabled={submitting}>
               Cancel
@@ -457,7 +456,7 @@ export function ContactForm({
               disabled={reprocessing || submitting}
             >
               <RefreshCw size={16} />
-              {reprocessing ? 'Reprocessing...' : 'Reprocess with Gemini'}
+              {reprocessing ? 'Reprocessing...' : 'Reprocess Card'}
             </button>
           )}
         </div>

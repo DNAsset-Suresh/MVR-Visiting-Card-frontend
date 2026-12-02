@@ -5,8 +5,9 @@ import { ToastProvider } from './context/ToastContext';
 import { ToastContainer } from './components/common/ToastContainer';
 import { LoadingSpinner } from './components/common/LoadingSpinner';
 import { AppLayout } from './components/layout/AppLayout';
-import { LandingPage } from './pages/LandingPage';
 import { LoginPage } from './pages/LoginPage';
+import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
+import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { UploadPage } from './pages/UploadPage';
 import { ReviewCardPage } from './pages/ReviewCardPage';
@@ -14,7 +15,6 @@ import { ContactsPage } from './pages/ContactsPage';
 import { CardViewPage } from './pages/CardViewPage';
 import { ContactDetailsPage } from './pages/ContactDetailsPage';
 import { ContactFormPage } from './pages/ContactFormPage';
-import { HistoryPage } from './pages/HistoryPage';
 import { SettingsPage } from './pages/SettingsPage';
 
 function ProtectedRoute({ children }) {
@@ -46,13 +46,29 @@ function PublicOnlyRoute({ children }) {
 export function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<LandingPage />} />
+      <Route path="/" element={<Navigate to="/dashboard" replace />} />
 
       <Route
         path="/login"
         element={
           <PublicOnlyRoute>
             <LoginPage />
+          </PublicOnlyRoute>
+        }
+      />
+      <Route
+        path="/forgot-password"
+        element={
+          <PublicOnlyRoute>
+            <ForgotPasswordPage />
+          </PublicOnlyRoute>
+        }
+      />
+      <Route
+        path="/reset-password"
+        element={
+          <PublicOnlyRoute>
+            <ResetPasswordPage />
           </PublicOnlyRoute>
         }
       />
@@ -72,11 +88,10 @@ export function AppRoutes() {
         <Route path="contacts/new" element={<ContactFormPage />} />
         <Route path="contacts/:id" element={<ContactDetailsPage />} />
         <Route path="contacts/:id/edit" element={<ContactFormPage />} />
-        <Route path="history" element={<HistoryPage />} />
         <Route path="settings" element={<SettingsPage />} />
       </Route>
 
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Routes>
   );
 }

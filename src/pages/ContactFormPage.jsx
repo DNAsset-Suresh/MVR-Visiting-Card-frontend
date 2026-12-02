@@ -74,8 +74,8 @@ export function ContactFormPage() {
           <h1 className="page-title">{isEdit ? 'Edit Contact' : 'Add Contact Manually'}</h1>
           <p className="page-subtitle">
             {isEdit
-              ? 'Update contact information in MongoDB'
-              : 'Create a contact record manually without uploading an image'}
+              ? 'Update saved contact details'
+              : 'Create a new contact record manually'}
           </p>
         </div>
 

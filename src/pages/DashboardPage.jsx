@@ -15,6 +15,38 @@ import { LoadingSpinner } from '../components/common/LoadingSpinner';
 import { StatusBadge } from '../components/common/StatusBadge';
 import { EmptyState } from '../components/common/EmptyState';
 
+const HIDDEN_ACTIVITY_ACTIONS = new Set([
+  'AUTH_LOGIN',
+  'AUTH_PASSWORD_RESET_REQUESTED',
+  'AUTH_PASSWORD_RESET_COMPLETED',
+  'GEMINI_PROCESSING_STARTED',
+]);
+
+const ACTIVITY_LABELS = {
+  IMAGE_UPLOADED: 'Uploaded',
+  GEMINI_EXTRACTION_COMPLETED: 'Extracted',
+  EXTRACTION_FAILED: 'Failed',
+  CONTACT_APPROVED: 'Approved',
+  CONTACT_DRAFT_SAVED: 'Draft Saved',
+  CONTACT_UPDATED: 'Updated',
+  CONTACT_DELETED: 'Deleted',
+  CONTACT_RESTORED: 'Restored',
+  CARD_DELETED: 'Removed',
+  EXPORT_GENERATED: 'Exported',
+};
+
+function cleanActivityDescription(description = '') {
+  return String(description)
+    .replace(/\bGemini extracted contact data\b/i, 'Extracted contact details')
+    .replace(/\bGemini extraction failed\b/i, 'Extraction failed')
+    .replace(/\bwith Gemini\b/gi, '')
+    .replace(/\s*\((?:Extraction Completed|Needs Review)\)/gi, '')
+    .replace(/\s*for (?:visiting )?card\s+[a-f0-9]{16,24}/gi, '')
+    .replace(/\s+visiting card\s+[a-f0-9]{16,24}/gi, ' visiting card')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
 export function DashboardPage() {
   const [stats, setStats] = useState(null);
   const [recentContacts, setRecentContacts] = useState([]);
@@ -58,7 +90,9 @@ export function DashboardPage() {
 
   const summary = stats?.summary || {};
   const recentCards = stats?.recentCards || [];
-  const recentActivity = stats?.recentActivity || [];
+  const recentActivity = (stats?.recentActivity || []).filter(
+    (item) => !HIDDEN_ACTIVITY_ACTIONS.has(item.action)
+  );
 
   const handleQuickSearch = (e) => {
     e.preventDefault();
@@ -71,9 +105,7 @@ export function DashboardPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Dashboard</h1>
-          <p className="page-subtitle">
-            Overview of digitized visiting cards, contacts, and Gemini extraction activity
-          </p>
+
         </div>
         <Link to="/upload" className="btn btn-primary">
           <Upload size={17} />
@@ -126,23 +158,12 @@ export function DashboardPage() {
 
       {/* Quick Search + Quick Upload Banner */}
       <div className="card" style={{ marginBottom: 20 }}>
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 14,
-          }}
-        >
-          <form
-            onSubmit={handleQuickSearch}
-            style={{ display: 'flex', gap: 10, flex: '1 1 320px', maxWidth: 560 }}
-          >
+        <div className="dashboard-quick-bar">
+          <form onSubmit={handleQuickSearch} className="dashboard-quick-search">
             <input
               type="search"
               className="input"
-              placeholder="Quick search contacts by name, phone, email, or company..."
+              placeholder="Search contacts by name, phone, email..."
               value={quickSearch}
               onChange={(e) => setQuickSearch(e.target.value)}
               aria-label="Quick search"
@@ -153,7 +174,7 @@ export function DashboardPage() {
             </button>
           </form>
 
-          <div style={{ display: 'flex', gap: 10 }}>
+          <div className="dashboard-quick-actions">
             <Link to="/upload" className="btn btn-primary">
               <Upload size={16} />
               Upload Visiting Cards
@@ -166,7 +187,7 @@ export function DashboardPage() {
       </div>
 
       <div className="dashboard-grid">
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 20, minWidth: 0 }}>
           {/* Recently Added Contacts */}
           <div className="card">
             <div className="card-header">
@@ -239,7 +260,7 @@ export function DashboardPage() {
               <EmptyState
                 icon={CreditCard}
                 title="No visiting cards uploaded"
-                description="Drag and drop visiting card images to extract details with Gemini."
+                description="Upload visiting card images to extract contact details automatically."
               />
             ) : (
               <div className="table-wrapper">
@@ -282,19 +303,16 @@ export function DashboardPage() {
         <div className="card">
           <div className="card-header">
             <h2 className="card-title">Recent Activity</h2>
-            <Link to="/history" style={{ fontSize: '0.875rem', fontWeight: 600 }}>
-              Full log
-            </Link>
           </div>
 
           {recentActivity.length === 0 ? (
             <EmptyState
               icon={Clock}
               title="No activity recorded"
-              description="Uploads, Gemini extractions, and contact updates appear here."
+              description="Uploads, card extractions, and contact updates appear here."
             />
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <div className="activity-scroll-list">
               {recentActivity.map((item) => (
                 <div
                   key={item._id}
@@ -303,13 +321,18 @@ export function DashboardPage() {
                     borderBottom: '1px solid var(--border)',
                   }}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-                    <StatusBadge status={item.status} />
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+                    <StatusBadge
+                      status={item.status}
+                      label={ACTIVITY_LABELS[item.action] || item.status}
+                    />
                     <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                       {new Date(item.createdAt).toLocaleString()}
                     </span>
                   </div>
-                  <div style={{ fontSize: '0.875rem', marginTop: 6 }}>{item.description}</div>
+                  <div style={{ fontSize: '0.875rem', marginTop: 6 }}>
+                    {cleanActivityDescription(item.description)}
+                  </div>
                 </div>
               ))}
             </div>

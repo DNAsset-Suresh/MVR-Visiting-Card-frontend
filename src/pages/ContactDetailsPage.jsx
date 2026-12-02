@@ -115,7 +115,7 @@ export function ContactDetailsPage() {
           </p>
         </div>
 
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        <div className="page-actions-grid">
           <Link to="/contacts" className="btn btn-secondary">
             <ArrowLeft size={16} /> Back to Contacts
           </Link>
@@ -134,7 +134,7 @@ export function ContactDetailsPage() {
       <div className={cardForViewer ? 'review-layout' : ''}>
         {cardForViewer && <ImageViewer card={cardForViewer} />}
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 20, minWidth: 0 }}>
           <div className="two-col-grid">
             <div className="card">
               <h2 className="card-title" style={{ marginBottom: 10 }}>

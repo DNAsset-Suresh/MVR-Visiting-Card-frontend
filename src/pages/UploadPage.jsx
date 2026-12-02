@@ -124,7 +124,7 @@ export function UploadPage() {
           setUploadProgress(Math.round((evt.loaded / evt.total) * 100));
         }
       });
-      toast.success(res.message || 'Cards uploaded and queued for Gemini extraction');
+      toast.success(res.message || 'Cards uploaded and queued for extraction');
       setFrontPair(null);
       setBackPair(null);
       setBulkFiles([]);
@@ -141,7 +141,7 @@ export function UploadPage() {
     setRetryingId(cardId);
     try {
       await cardsApi.reprocess(cardId, true);
-      toast.info('Card queued for Gemini reprocessing');
+      toast.info('Card queued for reprocessing');
       await fetchCards();
     } catch (err) {
       toast.error(err.message || 'Failed to queue retry');
@@ -165,12 +165,10 @@ export function UploadPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Upload Visiting Cards</h1>
-          <p className="page-subtitle">
-            Upload single, front & back, or bulk visiting cards for direct Gemini image extraction
-          </p>
+
         </div>
 
-        <div style={{ display: 'flex', gap: 8 }}>
+        <div className="upload-mode-toggle">
           <button
             type="button"
             className={`btn btn-sm ${uploadMode === 'bulk' ? 'btn-primary' : 'btn-secondary'}`}
@@ -217,7 +215,7 @@ export function UploadPage() {
           </p>
 
           <div
-            style={{ display: 'flex', justifyContent: 'center', gap: 10, flexWrap: 'wrap' }}
+            className="dropzone-actions"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -265,7 +263,7 @@ export function UploadPage() {
         {uploadMode === 'paired' && (frontPair || backPair) && (
           <div className="two-col-grid" style={{ marginTop: 18 }}>
             <div className="card" style={{ padding: 14 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 8 }}>
                 <strong>Front Side</strong>
                 {frontPair && (
                   <button
@@ -293,7 +291,7 @@ export function UploadPage() {
             </div>
 
             <div className="card" style={{ padding: 14 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 8 }}>
                 <strong>Back Side (Optional)</strong>
                 {backPair && (
                   <button
@@ -325,19 +323,13 @@ export function UploadPage() {
         {/* Bulk Previews */}
         {uploadMode === 'bulk' && bulkFiles.length > 0 && (
           <div style={{ marginTop: 18 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 10 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
               <strong>{bulkFiles.length} file(s) ready to upload</strong>
               <button type="button" className="btn btn-ghost btn-sm" onClick={() => setBulkFiles([])}>
                 Clear all
               </button>
             </div>
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(170px, 1fr))',
-                gap: 12,
-              }}
-            >
+            <div className="upload-preview-grid">
               {bulkFiles.map((item) => (
                 <div
                   key={item.id}
@@ -347,6 +339,7 @@ export function UploadPage() {
                     padding: 10,
                     position: 'relative',
                     background: 'var(--bg-app)',
+                    minWidth: 0,
                   }}
                 >
                   <button
@@ -435,7 +428,7 @@ export function UploadPage() {
           </div>
         )}
 
-        <div style={{ marginTop: 18, display: 'flex', justifyContent: 'flex-end' }}>
+        <div className="upload-submit-row">
           <button
             type="button"
             className="btn btn-primary"
@@ -443,7 +436,7 @@ export function UploadPage() {
             onClick={handleUpload}
           >
             <UploadCloud size={17} />
-            {uploading ? 'Uploading...' : 'Upload & Extract with Gemini'}
+            {uploading ? 'Uploading...' : 'Upload & Extract Cards'}
           </button>
         </div>
       </div>
@@ -462,10 +455,10 @@ export function UploadPage() {
             )}
           </div>
 
-          <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+          <div className="filter-inline-group">
             <select
               className="select"
-              style={{ width: 180 }}
+              style={{ width: 180, maxWidth: '100%' }}
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
               aria-label="Filter cards by status"
@@ -493,7 +486,7 @@ export function UploadPage() {
           <EmptyState
             icon={FileImage}
             title="No visiting cards found"
-            description="Upload visiting card images above to start Gemini extraction."
+            description="Upload visiting card images above to extract contact details."
           />
         ) : (
           <div className="table-wrapper">

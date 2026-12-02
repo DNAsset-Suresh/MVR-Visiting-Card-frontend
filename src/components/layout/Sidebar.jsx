@@ -4,11 +4,9 @@ import {
   LayoutGrid,
   Upload,
   Users,
-  History,
   Settings,
   LogOut,
   CreditCard,
-  Globe,
 } from 'lucide-react';
 
 const NAV_ITEMS = [
@@ -16,7 +14,6 @@ const NAV_ITEMS = [
   { to: '/upload', label: 'Upload Cards', icon: Upload },
   { to: '/contacts', label: 'Contacts', icon: Users },
   { to: '/card-view', label: 'Card View', icon: LayoutGrid },
-  { to: '/history', label: 'Processing History', icon: History },
   { to: '/settings', label: 'Settings', icon: Settings },
 ];
 
@@ -29,7 +26,7 @@ export function Sidebar({ open, onClose, onLogout }) {
         aria-hidden="true"
       />
       <aside className={`sidebar ${open ? 'open' : ''}`} aria-label="Main navigation">
-        <Link to="/" className="sidebar-brand" onClick={onClose} style={{ textDecoration: 'none' }}>
+        <Link to="/dashboard" className="sidebar-brand" onClick={onClose} style={{ textDecoration: 'none' }}>
           <span className="sidebar-brand-icon">
             <CreditCard size={18} />
           </span>
@@ -51,10 +48,6 @@ export function Sidebar({ open, onClose, onLogout }) {
         </nav>
 
         <div className="sidebar-footer">
-          <Link to="/" className="nav-link" onClick={onClose}>
-            <Globe size={18} />
-            <span>Landing Page</span>
-          </Link>
           <button type="button" className="nav-link" onClick={onLogout}>
             <LogOut size={18} />
             <span>Logout</span>

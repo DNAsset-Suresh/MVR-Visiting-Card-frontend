@@ -74,7 +74,7 @@ describe('UploadPage', () => {
     await userEvent.upload(fileInput, file);
 
     expect(screen.getByText('1 file(s) ready to upload')).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: /upload & extract with gemini/i }));
+    await userEvent.click(screen.getByRole('button', { name: /upload & extract cards/i }));
 
     await waitFor(() => {
       expect(cardsApi.upload).toHaveBeenCalledTimes(1);

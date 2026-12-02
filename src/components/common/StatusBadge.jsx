@@ -1,4 +1,4 @@
-export function StatusBadge({ status }) {
+export function StatusBadge({ status, label }) {
   const normalized = String(status || '').toLowerCase();
 
   let variant = 'badge-neutral';
@@ -14,5 +14,5 @@ export function StatusBadge({ status }) {
     variant = 'badge-info';
   }
 
-  return <span className={`badge ${variant}`}>{status || 'Unknown'}</span>;
+  return <span className={`badge ${variant}`}>{label || status || 'Unknown'}</span>;
 }

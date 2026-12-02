@@ -27,9 +27,9 @@ export function ImageViewer({ card, onReplaceImage, replacing = false }) {
   };
 
   return (
-    <div className="card" style={{ position: 'sticky', top: 84 }}>
+    <div className="card image-viewer-card">
       <div className="card-header" style={{ marginBottom: 12 }}>
-        <div style={{ display: 'flex', gap: 8 }}>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <button
             type="button"
             className={`btn btn-sm ${side === 'front' ? 'btn-primary' : 'btn-secondary'}`}
@@ -121,6 +121,7 @@ export function ImageViewer({ card, onReplaceImage, replacing = false }) {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
+            flexWrap: 'wrap',
             gap: 10,
           }}
         >

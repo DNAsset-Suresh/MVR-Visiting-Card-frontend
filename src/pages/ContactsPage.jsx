@@ -172,12 +172,10 @@ export function ContactsPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Contacts Directory</h1>
-          <p className="page-subtitle">
-            Search, filter, manage, and export your digitized visiting card contacts
-          </p>
+
         </div>
 
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        <div className="page-actions-grid">
           <button
             type="button"
             className="btn btn-secondary btn-sm"
@@ -213,16 +211,8 @@ export function ContactsPage() {
 
       {/* Search and Filters */}
       <div className="card" style={{ marginBottom: 20 }}>
-        <form
-          onSubmit={handleSearchSubmit}
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'minmax(220px, 2fr) repeat(4, minmax(140px, 1fr)) auto',
-            gap: 10,
-            alignItems: 'center',
-          }}
-        >
-          <div style={{ position: 'relative' }}>
+        <form onSubmit={handleSearchSubmit} className="contacts-filter-grid">
+          <div className="contacts-filter-search">
             <input
               type="search"
               className="input"
@@ -287,7 +277,7 @@ export function ContactsPage() {
             <option value="oldest">Oldest First</option>
           </select>
 
-          <button type="submit" className="btn btn-primary">
+          <button type="submit" className="btn btn-primary contacts-filter-submit">
             <Search size={16} /> Search
           </button>
         </form>
@@ -400,9 +390,8 @@ export function ContactsPage() {
       <ConfirmDialog
         open={Boolean(deleteTarget)}
         title="Delete Contact"
-        message={`Are you sure you want to delete "${
-          deleteTarget?.fullName || deleteTarget?.companyName || 'this contact'
-        }"?`}
+        message={`Are you sure you want to delete "${deleteTarget?.fullName || deleteTarget?.companyName || 'this contact'
+          }"?`}
         confirmLabel="Delete"
         danger
         loading={deleting}
